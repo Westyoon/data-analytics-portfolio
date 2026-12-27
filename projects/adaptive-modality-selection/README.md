@@ -1,6 +1,6 @@
 # Adaptive Modality Selection — Experiment Validation
 
-> 멀티모달 연합학습에서 모든 업데이트를 동일하게 사용하지 않고, 클라이언트·모달리티 선택 전략이 성능과 통신 비용에 미치는 영향을 비교한 연구 구현 프로젝트입니다.
+> 기존 연구 코드로 클라이언트와 모달리티 선택 방식에 따른 학습 성능과 통신 비용을 비교했습니다.
 
 [Private source repository](https://github.com/Westyoon/Adaptive-Modality-Selection) · [FedCola paper](https://arxiv.org/abs/2404.12467)
 
@@ -9,8 +9,8 @@
 | Item | Detail |
 |---|---|
 | Period | 2026.03 - 2026.05 |
-| Team | 3 contributors in the fork; my contribution is limited to the paths listed below |
-| My role | FedAvg/FedProx unimodal experiments, pow-d·mmFedMC runs, FLOPs·communication analysis |
+| Team | 3 contributors in the research fork |
+| My role | 기존 PyTorch 코드로 FedAvg, FedProx, Pow-d, MFedMC 비교 실험 수행 및 FLOPs·통신량 분석 |
 | Stack | Python, PyTorch, Jupyter, shell scripts, W&B |
 | Access | Private research fork; public visitors can review this case study only |
 
@@ -19,7 +19,7 @@
 | Item | Detail |
 |---|---|
 | Question | 정보량과 보유 모달리티가 다른 클라이언트 중 어떤 업데이트를 학습·집계할까? |
-| Contribution | 실험 스크립트, 선택 범위 ablation, missing-modality 평가, metric·checkpoint·W&B 기반 비교 |
+| Contribution | 실험 조건별 실행, 학습 범위 및 모달리티 누락에 따른 성능 비교, 라운드별 지표 분석 |
 | Comparison | FedAvg, FedProx, FedCola, BMSFed 등 |
 | Datasets | CIFAR-100, AG News, UPMC Food-101, MM-IMDb 등 |
 | Metrics | accuracy, macro-F1, loss, 통신량, 선택 비율 |
@@ -51,6 +51,8 @@
 
 ## Validation workflow
 
+아래는 공동 연구에 사용한 실험 환경과 검증 절차입니다. 저는 팀의 기존 W&B 로깅과 체크포인트 복구 기능을 활용해 실험을 수행하고 결과를 비교했습니다.
+
 ```mermaid
 flowchart LR
     A[실험 설정 고정] --> B[데이터셋·loss 확인]
@@ -70,7 +72,7 @@ flowchart LR
 - accuracy만 보지 않고 macro-F1과 모달리티별 head 결과를 함께 확인했습니다.
 - 통신량은 선택된 다운로드·업로드 단위를 round별로 집계했습니다.
 
-## Troubleshooting
+## 팀 실험 환경에서의 문제와 대응
 
 ### 1. 데이터셋마다 label 구조가 달라 같은 loss를 사용할 수 없었습니다
 
@@ -93,7 +95,7 @@ flowchart LR
 - **Fix:** server/client checkpoint와 실험 설정을 함께 저장하고 재개 script에서 같은 조건을 명시했습니다.
 - **Result:** 긴 GPU 실험을 처음부터 다시 실행하지 않고 중단 지점에서 검증할 수 있게 됐습니다.
 
-## Evidence available in the private repository
+## 공동 연구 저장소의 관련 코드 경로
 
 - 알고리즘·클라이언트·서버 구현: `src/algorithm/`, `src/client/`, `src/server/`
 - 조건별 실행 스크립트: `scripts/fedavg/`, `scripts/fedprox/`, `scripts/bmsfed/`, `scripts/ours/`
