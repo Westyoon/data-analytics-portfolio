@@ -31,22 +31,17 @@
 
 ### 02. Adaptive Modality Selection
 
-`2026.03 - 2026.05` · `3 contributors` · `Experiment implementation / validation` · `Private fork`
+`2026.03 - 2026.05` · `3 contributors` · `Comparative experiments / analysis` · `Private fork`
 
 멀티모달 연합학습에서 client/modality selection이 모델 성능과 통신 비용에 미치는 영향을 비교했습니다.
 
 **What I worked on**
 
-- FedAvg/FedProx 기반 unimodal·multimodal 실험
-- local training scope와 server-missing-modality ablation
-- FLOPs, communication overhead와 round별 metric 분석
-- W&B logging과 checkpoint 기반 장시간 실험 재개
+기존 PyTorch 연구 코드를 활용해 FedAvg, FedProx, MFedMC 등의 비교 실험을 수행했습니다. 클라이언트의 학습 범위와 모달리티 구성에 따라 정확도, FLOPs, 통신량이 어떻게 달라지는지 분석했습니다.
 
-**Troubleshooting preview**
+**실험 환경**
 
-- single-label과 multi-label 결과를 같은 loss로 비교할 수 없음 → 데이터셋별 criterion 분리
-- 실험마다 metric step이 달라 비교가 어긋남 → round 기준 logging 정렬
-- 중단된 장시간 실험 재현이 어려움 → server/client checkpoint 동시 저장
+팀의 W&B 기록을 통신 라운드 기준으로 비교하고, 장시간 실험은 기존 체크포인트 저장·복구 기능을 활용해 이어서 실행했습니다.
 
 [Case study](projects/adaptive-modality-selection/README.md) · Source repository is private
 
